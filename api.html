@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хроники Загадок — Архив историй и биографий</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Lora', 'Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            ink: {
+              950: '#0B0D11',
+              900: '#101319',
+              800: '#171B23',
+              700: '#232936',
+            },
+            paper: {
+              50: '#F9F8F5',
+              100: '#F2F0EA',
+              200: '#E5E1D8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter + Lora + Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Плавные переходы тем */
+    body, header, article, button, input, .surface {
+      transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+
+    /* Тонкий скроллбар для панели чтения */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(120, 120, 130, 0.35);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(120, 120, 130, 0.55);
+    }
+
+    /* Анимации */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-in {
+      animation: slideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Скелетон-шиммер */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, rgba(168,162,158,0.14) 25%, rgba(168,162,158,0.28) 50%, rgba(168,162,158,0.14) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    /* Ограничение строк в карточке */
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Скрытие полосы прокрутки у табов на мобильных */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-paper-50 text-stone-900 dark:bg-ink-950 dark:text-stone-100 min-h-screen antialiased selection:bg-amber-200 selection:text-stone-900 dark:selection:bg-amber-500/30 dark:selection:text-amber-100">
+
+  <!-- ==================== ШАПКА САЙТА ==================== -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-paper-50/85 dark:bg-ink-950/85 border-b border-stone-200/80 dark:border-stone-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Логотип -->
+      <button id="logoBtn" class="flex items-center gap-2.5 group shrink-0 text-left">
+        <div class="w-9 h-9 rounded-xl bg-stone-900 dark:bg-amber-500 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-paper-50 dark:text-ink-950" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-serif text-lg sm:text-xl font-bold tracking-tight">Хроники Загадок</span>
+          <span class="hidden sm:block text-[11px] uppercase tracking-widest text-stone-500 dark:text-stone-400">Живой архив Википедии</span>
+        </div>
+      </button>
+
+      <!-- Поиск (десктоп) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          type="text"
+          id="searchDesktop"
+          placeholder="Поиск по всей Википедии (люди, тайны, эпохи)..."
+          class="w-full pl-10 pr-9 py-2 rounded-full text-sm bg-white dark:bg-ink-800 border border-stone-200 dark:border-stone-700/80 focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-stone-400"
+        />
+        <button id="clearSearchDesktop" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200" aria-label="Очистить поиск">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Кнопки справа -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="randomBtn"
+          title="Случайная статья из Википедии"
+          class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-stone-900 text-white hover:bg-stone-700 dark:bg-amber-500 dark:text-ink-950 dark:hover:bg-amber-400 shadow-sm active:scale-95 transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Случайная статья</span>
+        </button>
+
+        <button
+          id="themeToggle"
+          aria-label="Переключить тему"
+          class="p-2.5 rounded-full bg-white dark:bg-ink-800 border border-stone-200 dark:border-stone-700/80 hover:border-amber-500/60 text-stone-700 dark:text-amber-300 shadow-sm active:scale-95 transition-all"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- Заголовок-интро -->
+    <section class="mb-6 sm:mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-medium mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span>
+        Онлайн-журнал • более 2 000 000 статей на русском языке
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-white max-w-3xl leading-[1.15]">
+        Биографии, исторические тайны и научные открытия
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-2xl leading-relaxed">
+        Читайте лучшие статьи прямо из открытой базы Википедии в удобном журнальном формате — без рекламы, ключей и лишнего шума.
+      </p>
+    </section>
+
+    <!-- Мобильный поиск -->
+    <div class="md:hidden mb-4 relative">
+      <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+      </svg>
+      <input
+        type="text"
+        id="searchMobile"
+        placeholder="Поиск по Википедии..."
+        class="w-full pl-10 pr-9 py-2.5 rounded-2xl text-sm bg-white dark:bg-ink-800 border border-stone-200 dark:border-stone-700/80 focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-stone-400"
+      />
+      <button id="clearSearchMobile" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400" aria-label="Очистить поиск">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Фильтры (табы категорий) -->
+    <section class="flex items-center justify-between gap-3 mb-6 sm:mb-8">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+        <button data-cat="featured" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-stone-900 text-white dark:bg-white dark:text-ink-950 shadow-sm">
+          Подборка
+        </button>
+        <button data-cat="biography" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-ink-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700/80 hover:border-amber-500/60">
+          Биографии
+        </button>
+        <button data-cat="mystery" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-ink-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700/80 hover:border-amber-500/60">
+          Загадки и тайны
+        </button>
+        <button data-cat="history" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-ink-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700/80 hover:border-amber-500/60">
+          История
+        </button>
+        <button data-cat="science" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-ink-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700/80 hover:border-amber-500/60">
+          Наука и космос
+        </button>
+        <button data-cat="art" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-ink-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700/80 hover:border-amber-500/60">
+          Искусство
+        </button>
+        <button data-cat="favorites" class="cat-tab shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-ink-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700/80 hover:border-amber-500/60">
+          <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          Избранное
+          <span id="favCountBadge" class="text-[11px] px-1.5 rounded-full bg-stone-100 dark:bg-stone-700 text-stone-600 dark:text-stone-200">0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Индикатор активного поиска -->
+    <div id="searchBanner" class="hidden mb-5 flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/30 text-sm">
+      <span>Результаты поиска по запросу: <strong id="searchQueryLabel" class="font-semibold text-amber-900 dark:text-amber-300"></strong></span>
+      <button id="clearSearchBanner" class="text-xs font-medium text-amber-800 dark:text-amber-300 hover:underline shrink-0">Сбросить</button>
+    </div>
+
+    <!-- Bento-сетка статей -->
+    <section id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      <!-- Карточки или скелетоны рендерятся сюда -->
+    </section>
+
+    <!-- Пустое состояние / Ошибка -->
+    <div id="stateBox" class="hidden text-center py-16 px-5 rounded-3xl border border-dashed border-stone-300 dark:border-stone-700 bg-white/50 dark:bg-ink-900/50">
+      <div id="stateIcon" class="w-12 h-12 mx-auto rounded-2xl bg-stone-100 dark:bg-ink-800 flex items-center justify-center mb-3 text-stone-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+      </div>
+      <h3 id="stateTitle" class="font-serif text-xl font-semibold text-stone-800 dark:text-stone-100">Ничего не найдено</h3>
+      <p id="stateMessage" class="mt-1.5 text-sm text-stone-500 dark:text-stone-400 max-w-md mx-auto">Попробуйте изменить запрос или выбрать другую категорию.</p>
+      <button id="stateActionBtn" class="mt-5 px-5 py-2 rounded-full text-sm font-medium bg-stone-900 text-white dark:bg-amber-500 dark:text-ink-950 hover:opacity-90">
+        Вернуться к подборке
+      </button>
+    </div>
+
+    <!-- Кнопка «Загрузить ещё» -->
+    <div id="loadMoreWrap" class="hidden mt-10 flex justify-center">
+      <button
+        id="loadMoreBtn"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-white dark:bg-ink-800 border border-stone-300 dark:border-stone-700 hover:border-amber-500 dark:hover:border-amber-500 shadow-sm active:scale-95 transition-all"
+      >
+        <span id="loadMoreText">Загрузить ещё статьи</span>
+        <svg id="loadMoreSpinner" class="hidden w-4 h-4 animate-spin text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 mt-14 py-8 text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p>© 2026 «Хроники Загадок». Материалы загружаются через открытый API русскоязычной Википедии.</p>
+      <p>Избранное и тема сохраняются в вашем браузере.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== РЕЖИМ ЧТЕНИЯ (ПОЛНОЭКРАННАЯ ПАНЕЛЬ) ==================== -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden flex-col bg-paper-50 dark:bg-ink-950 animate-slide-in">
+    <!-- Фиксированная верхняя панель -->
+    <div class="sticky top-0 z-10 bg-paper-50/95 dark:bg-ink-950/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 shrink-0">
+      <div class="max-w-4xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <!-- Назад -->
+        <button id="closeReaderBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-stone-200/70 hover:bg-stone-300/70 dark:bg-ink-800 dark:hover:bg-ink-700 text-stone-800 dark:text-stone-100">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Назад</span>
+        </button>
+
+        <!-- Инструменты чтения -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Шрифт A- / A+ -->
+          <div class="flex items-center rounded-full border border-stone-200 dark:border-stone-700 bg-white dark:bg-ink-800 p-0.5">
+            <button id="fontMinusBtn" title="Уменьшить шрифт" class="px-2.5 py-1 text-xs font-semibold rounded-full hover:bg-stone-100 dark:hover:bg-ink-700">A-</button>
+            <button id="fontPlusBtn" title="Увеличить шрифт" class="px-2.5 py-1 text-xs font-semibold rounded-full hover:bg-stone-100 dark:hover:bg-ink-700">A+</button>
+          </div>
+
+          <!-- В избранное -->
+          <button id="readerFavBtn" title="Сохранить в избранное" class="p-2 rounded-full border border-stone-200 dark:border-stone-700 bg-white dark:bg-ink-800 hover:border-amber-500 text-stone-600 dark:text-stone-300">
+            <svg id="readerFavIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+          </button>
+
+          <!-- Открыть в Википедии -->
+          <a id="readerWikiLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-700 bg-white dark:bg-ink-800 hover:border-amber-500 text-stone-700 dark:text-stone-200">
+            <span>Википедия</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Прогресс-бар чтения -->
+      <div class="w-full h-0.5 bg-stone-200/70 dark:bg-stone-800">
+        <div id="readProgressBar" class="h-full bg-amber-600 dark:bg-amber-400 w-0 transition-all duration-100"></div>
+      </div>
+    </div>
+
+    <!-- Прокручиваемое тело статьи -->
+    <div id="readerScrollContainer" class="flex-1 overflow-y-auto custom-scroll px-4 sm:px-6 py-8 sm:py-12">
+      <div class="max-w-3xl mx-auto">
+        <!-- Заголовок и метаданные -->
+        <div class="mb-6">
+          <span id="readerBadge" class="inline-block text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 mb-3">Статья</span>
+          <h2 id="readerTitle" class="font-serif text-3xl sm:text-5xl font-bold leading-tight text-stone-900 dark:text-white"></h2>
+        </div>
+
+        <!-- Главное фото -->
+        <figure id="readerImageWrap" class="hidden mb-8 overflow-hidden rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-ink-900">
+          <img id="readerImage" src="" alt="" class="w-full max-h-[460px] object-cover" />
+        </figure>
+
+        <!-- Скелетон загрузки текста -->
+        <div id="readerLoader" class="hidden space-y-4">
+          <div class="h-4 w-full rounded skeleton"></div>
+          <div class="h-4 w-11/12 rounded skeleton"></div>
+          <div class="h-4 w-4/5 rounded skeleton"></div>
+          <div class="h-6 w-1/3 rounded skeleton mt-8"></div>
+          <div class="h-4 w-full rounded skeleton"></div>
+          <div class="h-4 w-10/12 rounded skeleton"></div>
+        </div>
+
+        <!-- Текст статьи -->
+        <article id="readerContent" class="space-y-4 text-stone-800 dark:text-stone-200 leading-[1.78]" style="font-size: 17px;"></article>
+
+        <!-- Нижняя панель -->
+        <div class="mt-12 pt-6 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <a id="readerWikiLinkBottom" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-stone-900 text-white dark:bg-amber-500 dark:text-ink-950 hover:opacity-90">
+            <span>Открыть оригинал в Википедии</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <button id="readerNextRandomBtn" class="text-sm font-medium text-amber-700 dark:text-amber-400 hover:underline">
+            Следующая случайная статья →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const WIKI_API = 'https://ru.wikipedia.org/w/api.php';
+
+    // Категории и поисковые запросы для ленты
+    const CATEGORIES = {
+      featured: {
+        label: 'Подборка',
+        queries: [
+          'историческая загадка',
+          'неразгаданная тайна',
+          'выдающийся учёный биография',
+          'великое географическое открытие',
+          'археологическая находка',
+          'феномен космоса'
+        ]
+      },
+      biography: {
+        label: 'Биографии',
+        queries: ['биография учёный физик', 'известный изобретатель', 'русский писатель биография', 'знаменитый художник', 'первооткрыватель мореплаватель']
+      },
+      mystery: {
+        label: 'Загадки и тайны',
+        queries: ['загадка исчезновения', 'нераскрытая тайна истории', 'бермудский треугольник тайна', 'загадка древности', 'криптография манускрипт']
+      },
+      history: {
+        label: 'История',
+        queries: ['древняя цивилизация', 'историческое событие', 'средневековая история', 'великое сражение история', 'археология древний мир']
+      },
+      science: {
+        label: 'Наука и космос',
+        queries: ['астрономия галактика', 'квантовая физика открытие', 'космическая экспедиция', 'великое научное открытие', 'чёрная дыра космос']
+      },
+      art: {
+        label: 'Искусство',
+        queries: ['шедевр живописи картина', 'памятник архитектуры', 'классическая музыка композитор', 'история кинематографа', 'скульптура эпоха возрождения']
+      },
+      favorites: {
+        label: 'Избранное',
+        queries: []
+      }
+    };
+
+    // Градиенты для карточек без изображений
+    const PLACEHOLDER_GRADIENTS = [
+      'from-slate-800 via-slate-700 to-cyan-900',
+      'from-amber-900 via-stone-800 to-stone-900',
+      'from-emerald-950 via-stone-800 to-stone-900',
+      'from-indigo-950 via-slate-800 to-stone-900',
+      'from-purple-950 via-indigo-950 to-stone-900',
+      'from-sky-950 via-blue-950 to-slate-900'
+    ];
+
+    // Глобальное состояние
+    const state = {
+      category: 'featured',
+      searchQuery: '',
+      queryIndex: 0,
+      offset: 0,
+      hasMore: false,
+      articles: [],
+      seenIds: new Set(),
+      loading: false,
+      favorites: JSON.parse(localStorage.getItem('chronicles_wiki_favs') || '[]'),
+      fontSize: parseInt(localStorage.getItem('chronicles_wiki_fontsize') || '17', 10),
+      activeArticle: null
+    };
+
+    // DOM-элементы
+    const grid = document.getElementById('articlesGrid');
+    const stateBox = document.getElementById('stateBox');
+    const stateTitle = document.getElementById('stateTitle');
+    const stateMessage = document.getElementById('stateMessage');
+    const stateActionBtn = document.getElementById('stateActionBtn');
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const loadMoreText = document.getElementById('loadMoreText');
+    const loadMoreSpinner = document.getElementById('loadMoreSpinner');
+    const favCountBadge = document.getElementById('favCountBadge');
+
+    const searchDesktop = document.getElementById('searchDesktop');
+    const searchMobile = document.getElementById('searchMobile');
+    const clearSearchDesktop = document.getElementById('clearSearchDesktop');
+    const clearSearchMobile = document.getElementById('clearSearchMobile');
+    const searchBanner = document.getElementById('searchBanner');
+    const searchQueryLabel = document.getElementById('searchQueryLabel');
+
+    const readerModal = document.getElementById('readerModal');
+    const readerScroll = document.getElementById('readerScrollContainer');
+    const readProgressBar = document.getElementById('readProgressBar');
+    const readerBadge = document.getElementById('readerBadge');
+    const readerTitle = document.getElementById('readerTitle');
+    const readerImageWrap = document.getElementById('readerImageWrap');
+    const readerImage = document.getElementById('readerImage');
+    const readerLoader = document.getElementById('readerLoader');
+    const readerContent = document.getElementById('readerContent');
+    const readerWikiLink = document.getElementById('readerWikiLink');
+    const readerWikiLinkBottom = document.getElementById('readerWikiLinkBottom');
+    const readerFavIcon = document.getElementById('readerFavIcon');
+
+    // === ТЕМА ===
+    function initTheme() {
+      const saved = localStorage.getItem('chronicles_wiki_theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+    initTheme();
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('chronicles_wiki_theme', isDark ? 'dark' : 'light');
+    });
+
+    // === УТИЛИТЫ ===
+    function escapeHtml(str = '') {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function getGradientById(id) {
+      return PLACEHOLDER_GRADIENTS[Math.abs(id) % PLACEHOLDER_GRADIENTS.length];
+    }
+
+    function isFavorite(pageid) {
+      return state.favorites.some(f => f.pageid === pageid);
+    }
+
+    function updateFavBadge() {
+      favCountBadge.textContent = state.favorites.length;
+    }
+
+    function updateReaderFavUI() {
+      if (!state.activeArticle) return;
+      const fav = isFavorite(state.activeArticle.pageid);
+      if (fav) {
+        readerFavIcon.setAttribute('fill', 'currentColor');
+        readerFavIcon.classList.add('text-amber-500');
+      } else {
+        readerFavIcon.setAttribute('fill', 'none');
+        readerFavIcon.classList.remove('text-amber-500');
+      }
+    }
+
+    function toggleFavorite(article) {
+      const idx = state.favorites.findIndex(f => f.pageid === article.pageid);
+      if (idx === -1) {
+        state.favorites.unshift({
+          pageid: article.pageid,
+          title: article.title,
+          extract: article.extract || '',
+          thumbnail: article.thumbnail || null,
+          categoryLabel: article.categoryLabel || 'Статья'
+        });
+      } else {
+        state.favorites.splice(idx, 1);
+      }
+      localStorage.setItem('chronicles_wiki_favs', JSON.stringify(state.favorites));
+      updateFavBadge();
+      updateReaderFavUI();
+
+      if (state.category === 'favorites' && !state.searchQuery) {
+        renderArticles(state.favorites, true);
+      } else {
+        // Обновляем иконку закладки на карточке без полной перерисовки
+        document.querySelectorAll(`[data-fav-id="${article.pageid}"]`).forEach(btn => {
+          const svg = btn.querySelector('svg');
+          const fav = isFavorite(article.pageid);
+          svg.setAttribute('fill', fav ? 'currentColor' : 'none');
+          svg.classList.toggle('text-amber-400', fav);
+          svg.classList.toggle('text-white', !fav);
+        });
+      }
+    }
+
+    // === ЗАПРОСЫ К WIKIPEDIA API ===
+    async function wikiFetch(params) {
+      const url = new URL(WIKI_API);
+      const fullParams = { format: 'json', origin: '*', ...params };
+      Object.entries(fullParams).forEach(([k, v]) => url.searchParams.set(k, v));
+
+      const res = await fetch(url.toString());
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function fetchSearchBatch(query, offset = 0, limit = 9, categoryLabel = 'Статья') {
+      const data = await wikiFetch({
+        action: 'query',
+        generator: 'search',
+        gsrsearch: query,
+        gsrnamespace: 0,
+        gsrlimit: limit,
+        gsroffset: offset,
+        prop: 'pageimages|extracts',
+        piprop: 'thumbnail',
+        pithumbsize: 700,
+        exintro: 1,
+        explaintext: 1,
+        exsentences: 3,
+        exlimit: limit
+      });
+
+      const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
+      // Сортируем по порядку выдачи поиска (index)
+      pages.sort((a, b) => (a.index || 0) - (b.index || 0));
+
+      const items = pages.map(p => ({
+        pageid: p.pageid,
+        title: p.title,
+        extract: p.extract || 'Нажмите на карточку, чтобы открыть полный текст статьи из Википедии.',
+        thumbnail: p.thumbnail ? p.thumbnail.source : null,
+        categoryLabel
+      }));
+
+      const nextOffset = data.continue && data.continue.gsroffset ? data.continue.gsroffset : null;
+      return { items, nextOffset };
+    }
+
+    // === СКЕЛЕТОНЫ ===
+    function showSkeletons(count = 6) {
+      stateBox.classList.add('hidden');
+      loadMoreWrap.classList.add('hidden');
+      grid.innerHTML = Array.from({ length: count }).map((_, i) => `
+        <div class="rounded-3xl overflow-hidden bg-white dark:bg-ink-800 border border-stone-200/80 dark:border-stone-800 ${i === 0 ? 'md:col-span-2 lg:col-span-2' : ''}">
+          <div class="h-44 sm:h-52 skeleton"></div>
+          <div class="p-5 sm:p-6 space-y-3">
+            <div class="h-6 w-3/4 rounded skeleton"></div>
+            <div class="h-4 w-full rounded skeleton"></div>
+            <div class="h-4 w-5/6 rounded skeleton"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // === РЕНДЕР КАРТОЧЕК ===
+    function createCardHTML(article, index, isFeaturedFirst = false) {
+      const fav = isFavorite(article.pageid);
+      const spanClass = isFeaturedFirst ? 'md:col-span-2 lg:col-span-2' : '';
+      const imgHeight = isFeaturedFirst ? 'h-52 sm:h-64' : 'h-44 sm:h-48';
+      const titleSize = isFeaturedFirst ? 'text-2xl sm:text-3xl' : 'text-xl';
+      const gradient = getGradientById(article.pageid);
+
+      const mediaHTML = article.thumbnail
+        ? `<img src="${escapeHtml(article.thumbnail)}" alt="${escapeHtml(article.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+           <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/25"></div>`
+        : `<div class="w-full h-full bg-gradient-to-br ${gradient} flex items-center justify-center p-6">
+             <span class="font-serif text-4xl sm:text-5xl font-bold text-white/15 select-none tracking-tight">${escapeHtml(article.title.slice(0, 2).toUpperCase())}</span>
+           </div>`;
+
+      return `
+        <article
+          data-pageid="${article.pageid}"
+          class="animate-fade-up group relative flex flex-col justify-between rounded-3xl overflow-hidden bg-white dark:bg-ink-800 border border-stone-200/80 dark:border-stone-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer ${spanClass}"
+          style="animation-delay: ${Math.min(index * 40, 320)}ms"
+        >
+          <div class="relative ${imgHeight} overflow-hidden bg-stone-200 dark:bg-ink-900">
+            ${mediaHTML}
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-black/40 backdrop-blur-md text-white border border-white/15">
+                ${escapeHtml(article.categoryLabel || 'Статья')}
+              </span>
+              <button
+                type="button"
+                data-fav-id="${article.pageid}"
+                aria-label="Добавить в избранное"
+                class="p-2 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md text-white active:scale-90 transition-transform"
+              >
+                <svg class="w-4 h-4 ${fav ? 'text-amber-400' : 'text-white'}" fill="${fav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <h2 class="font-serif ${titleSize} font-bold text-stone-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 leading-snug line-clamp-2">
+                ${escapeHtml(article.title)}
+              </h2>
+              <p class="mt-2.5 text-sm text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-3">
+                ${escapeHtml(article.extract)}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-stone-100 dark:border-stone-700/60 flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-semibold text-stone-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 inline-flex items-center gap-1.5">
+                Читать статью
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderArticles(items, replace = true) {
+      if (replace) {
+        if (items.length === 0) {
+          grid.innerHTML = '';
+          showEmptyState();
+          loadMoreWrap.classList.add('hidden');
+          return;
+        }
+        stateBox.classList.add('hidden');
+        grid.innerHTML = items.map((a, idx) => createCardHTML(a, idx, idx === 0 && items.length >= 3)).join('');
+      } else {
+        const startIdx = grid.children.length;
+        grid.insertAdjacentHTML('beforeend', items.map((a, idx) => createCardHTML(a, idx, false)).join(''));
+      }
+
+      loadMoreWrap.classList.toggle('hidden', !state.hasMore || state.category === 'favorites');
+    }
+
+    function showEmptyState(title, message, btnText = 'Вернуться к подборке') {
+      if (state.category === 'favorites' && !state.searchQuery) {
+        stateTitle.textContent = title || 'В избранном пока пусто';
+        stateMessage.textContent = message || 'Нажимайте на иконку закладки на любой карточке или внутри статьи, чтобы сохранить её для чтения позже.';
+      } else {
+        stateTitle.textContent = title || 'Ничего не найдено';
+        stateMessage.textContent = message || 'Попробуйте изменить поисковый запрос или выбрать другую категорию.';
+      }
+      stateActionBtn.textContent = btnText;
+      stateBox.classList.remove('hidden');
+    }
+
+    // === ЗАГРУЗКА ЛЕНТЫ ===
+    async function loadFeed({ reset = true } = {}) {
+      if (state.loading) return;
+
+      // Спец. режим: Избранное
+      if (state.category === 'favorites' && !state.searchQuery) {
+        state.hasMore = false;
+        state.articles = [...state.favorites];
+        renderArticles(state.articles, true);
+        return;
+      }
+
+      state.loading = true;
+      if (reset) {
+        state.offset = 0;
+        state.queryIndex = 0;
+        state.articles = [];
+        state.seenIds.clear();
+        showSkeletons(6);
+      } else {
+        loadMoreBtn.disabled = true;
+        loadMoreText.textContent = 'Загрузка...';
+        loadMoreSpinner.classList.remove('hidden');
+      }
+
+      try {
+        let query, label;
+        if (state.searchQuery) {
+          query = state.searchQuery;
+          label = 'Поиск';
+        } else {
+          const cat = CATEGORIES[state.category];
+          query = cat.queries[state.queryIndex % cat.queries.length];
+          label = cat.label;
+        }
+
+        const { items, nextOffset } = await fetchSearchBatch(query, state.offset, 9, label);
+        const fresh = items.filter(it => !state.seenIds.has(it.pageid));
+        fresh.forEach(it => state.seenIds.add(it.pageid));
+
+        state.articles = reset ? fresh : state.articles.concat(fresh);
+
+        if (nextOffset !== null) {
+          state.offset = nextOffset;
+          state.hasMore = true;
+        } else if (!state.searchQuery && state.queryIndex < CATEGORIES[state.category].queries.length - 1) {
+          state.queryIndex += 1;
+          state.offset = 0;
+          state.hasMore = true;
+        } else {
+          state.hasMore = false;
+        }
+
+        renderArticles(reset ? state.articles : fresh, reset);
+      } catch (err) {
+        console.error('Ошибка Wikipedia API:', err);
+        if (reset) {
+          grid.innerHTML = '';
+          showEmptyState(
+            'Не удалось загрузить статьи',
+            'Проверьте подключение к интернету и попробуйте снова. API Википедии временно не ответил.',
+            'Повторить попытку'
+          );
+          state.hasMore = false;
+          loadMoreWrap.classList.add('hidden');
+        }
+      } finally {
+        state.loading = false;
+        loadMoreBtn.disabled = false;
+        loadMoreText.textContent = 'Загрузить ещё статьи';
+        loadMoreSpinner.classList.add('hidden');
+      }
+    }
+
+    // === РЕЖИМ ЧТЕНИЯ ===
+    function formatWikiPlainText(text) {
+      if (!text) return '<p>Текст статьи недоступен. Попробуйте открыть оригинал в Википедии.</p>';
+      const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+      return lines.map(line => {
+        // Подзаголовки MediaWiki вида == Заголовок ==
+        const hMatch = line.match(/^(=+)\s*(.*?)\s*\1$/);
+        if (hMatch) {
+          const level = hMatch[1].length;
+          const title = escapeHtml(hMatch[2]);
+          if (level <= 2) {
+            return `<h3 class="font-serif text-2xl font-bold text-stone-900 dark:text-amber-300 pt-6 pb-1">${title}</h3>`;
+          }
+          return `<h4 class="font-serif text-xl font-semibold text-stone-900 dark:text-stone-100 pt-4">${title}</h4>`;
+        }
+        return `<p>${escapeHtml(line)}</p>`;
+      }).join('');
+    }
+
+    async function openArticle(pageid, previewArticle = null) {
+      readerModal.classList.remove('hidden');
+      readerModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+
+      readerScroll.scrollTop = 0;
+      readProgressBar.style.width = '0%';
+      readerContent.style.fontSize = `${state.fontSize}px`;
+      readerContent.innerHTML = '';
+      readerLoader.classList.remove('hidden');
+
+      if (previewArticle) {
+        state.activeArticle = { ...previewArticle };
+        readerTitle.textContent = previewArticle.title;
+        readerBadge.textContent = previewArticle.categoryLabel || 'Статья';
+        if (previewArticle.thumbnail) {
+          readerImage.src = previewArticle.thumbnail;
+          readerImage.alt = previewArticle.title;
+          readerImageWrap.classList.remove('hidden');
+        } else {
+          readerImageWrap.classList.add('hidden');
+        }
+      } else {
+        readerTitle.textContent = 'Загрузка статьи...';
+        readerBadge.textContent = 'Википедия';
+        readerImageWrap.classList.add('hidden');
+      }
+
+      const wikiUrl = `https://ru.wikipedia.org/?curid=${pageid}`;
+      readerWikiLink.href = wikiUrl;
+      readerWikiLinkBottom.href = wikiUrl;
+      updateReaderFavUI();
+
+      try {
+        const data = await wikiFetch({
+          action: 'query',
+          pageids: pageid,
+          prop: 'extracts|pageimages',
+          explaintext: 1,
+          piprop: 'thumbnail',
+          pithumbsize: 1200
+        });
+        const page = data.query && data.query.pages && data.query.pages[pageid];
+        if (!page) throw new Error('Article not found');
+
+        const fullThumb = page.thumbnail ? page.thumbnail.source : (previewArticle ? previewArticle.thumbnail : null);
+        state.activeArticle = {
+          pageid: page.pageid,
+          title: page.title,
+          extract: (page.extract || '').slice(0, 260),
+          thumbnail: fullThumb,
+          categoryLabel: (previewArticle && previewArticle.categoryLabel) || 'Википедия'
+        };
+
+        readerTitle.textContent = page.title;
+        if (fullThumb) {
+          readerImage.src = fullThumb;
+          readerImage.alt = page.title;
+          readerImageWrap.classList.remove('hidden');
+        } else {
+          readerImageWrap.classList.add('hidden');
+        }
+
+        readerContent.innerHTML = formatWikiPlainText(page.extract);
+        updateReaderFavUI();
+      } catch (err) {
+        console.error(err);
+        readerContent.innerHTML = `<p class="text-red-600 dark:text-red-400">Не удалось загрузить полный текст статьи. Вы можете открыть её напрямую в Википедии по кнопке ниже.</p>`;
+      } finally {
+        readerLoader.classList.add('hidden');
+      }
+    }
+
+    function closeReader() {
+      readerModal.classList.add('hidden');
+      readerModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      state.activeArticle = null;
+    }
+
+    async function openRandomArticle() {
+      openArticle(0, { pageid: 0, title: 'Выбираем случайную историю...', categoryLabel: 'Случайная статья', thumbnail: null });
+      readerLoader.classList.remove('hidden');
+      readerContent.innerHTML = '';
+
+      try {
+        const data = await wikiFetch({
+          action: 'query',
+          generator: 'random',
+          grnnamespace: 0,
+          grnlimit: 1,
+          prop: 'extracts|pageimages',
+          explaintext: 1,
+          piprop: 'thumbnail',
+          pithumbsize: 1200
+        });
+        const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
+        if (!pages.length) throw new Error('No random article');
+        const page = pages[0];
+
+        state.activeArticle = {
+          pageid: page.pageid,
+          title: page.title,
+          extract: (page.extract || '').slice(0, 260),
+          thumbnail: page.thumbnail ? page.thumbnail.source : null,
+          categoryLabel: 'Случайная статья'
+        };
+
+        readerTitle.textContent = page.title;
+        readerBadge.textContent = 'Случайная статья';
+        const wikiUrl = `https://ru.wikipedia.org/?curid=${page.pageid}`;
+        readerWikiLink.href = wikiUrl;
+        readerWikiLinkBottom.href = wikiUrl;
+
+        if (state.activeArticle.thumbnail) {
+          readerImage.src = state.activeArticle.thumbnail;
+          readerImage.alt = page.title;
+          readerImageWrap.classList.remove('hidden');
+        } else {
+          readerImageWrap.classList.add('hidden');
+        }
+
+        readerContent.innerHTML = formatWikiPlainText(page.extract);
+        updateReaderFavUI();
+      } catch (err) {
+        console.error(err);
+        readerContent.innerHTML = '<p class="text-red-500">Ошибка загрузки случайной статьи. Попробуйте ещё раз.</p>';
+      } finally {
+        readerLoader.classList.add('hidden');
+      }
+    }
+
+    // === ОБРАБОТЧИКИ СОБЫТИЙ ===
+    grid.addEventListener('click', (e) => {
+      const favBtn = e.target.closest('[data-fav-id]');
+      if (favBtn) {
+        e.stopPropagation();
+        const id = Number(favBtn.getAttribute('data-fav-id'));
+        const art = state.articles.find(a => a.pageid === id) || state.favorites.find(f => f.pageid === id);
+        if (art) toggleFavorite(art);
+        return;
+      }
+      const card = e.target.closest('[data-pageid]');
+      if (card) {
+        const id = Number(card.getAttribute('data-pageid'));
+        const art = state.articles.find(a => a.pageid === id) || state.favorites.find(f => f.pageid === id);
+        openArticle(id, art);
+      }
+    });
+
+    // Табы категорий
+    function setActiveCategory(cat) {
+      state.category = cat;
+      state.searchQuery = '';
+      syncSearchInputs('');
+      searchBanner.classList.add('hidden');
+
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const active = btn.getAttribute('data-cat') === cat;
+        if (active) {
+          btn.className = 'cat-tab shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-stone-900 text-white dark:bg-white dark:text-ink-950 shadow-sm';
+        } else {
+          btn.className = 'cat-tab shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-ink-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700/80 hover:border-amber-500/60';
+        }
+      });
+      loadFeed({ reset: true });
+    }
+
+    document.getElementById('categoryTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-tab');
+      if (btn) setActiveCategory(btn.getAttribute('data-cat'));
+    });
+
+    // Живой поиск с debounce
+    let searchTimer = null;
+    function syncSearchInputs(val) {
+      if (searchDesktop.value !== val) searchDesktop.value = val;
+      if (searchMobile.value !== val) searchMobile.value = val;
+      clearSearchDesktop.classList.toggle('hidden', !val);
+      clearSearchMobile.classList.toggle('hidden', !val);
+    }
+
+    function handleSearchInput(val) {
+      syncSearchInputs(val);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        const trimmed = val.trim();
+        state.searchQuery = trimmed;
+        if (trimmed) {
+          searchQueryLabel.textContent = trimmed;
+          searchBanner.classList.remove('hidden');
+        } else {
+          searchBanner.classList.add('hidden');
+        }
+        loadFeed({ reset: true });
+      }, 420);
+    }
+
+    searchDesktop.addEventListener('input', e => handleSearchInput(e.target.value));
+    searchMobile.addEventListener('input', e => handleSearchInput(e.target.value));
+
+    const clearSearch = () => handleSearchInput('');
+    clearSearchDesktop.addEventListener('click', clearSearch);
+    clearSearchMobile.addEventListener('click', clearSearch);
+    document.getElementById('clearSearchBanner').addEventListener('click', clearSearch);
+
+    // Кнопки
+    loadMoreBtn.addEventListener('click', () => loadFeed({ reset: false }));
+    document.getElementById('randomBtn').addEventListener('click', openRandomArticle);
+    document.getElementById('readerNextRandomBtn').addEventListener('click', openRandomArticle);
+    document.getElementById('closeReaderBtn').addEventListener('click', closeReader);
+    document.getElementById('readerFavBtn').addEventListener('click', () => {
+      if (state.activeArticle && state.activeArticle.pageid) {
+        toggleFavorite(state.activeArticle);
+      }
+    });
+    document.getElementById('logoBtn').addEventListener('click', () => {
+      setActiveCategory('featured');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    stateActionBtn.addEventListener('click', () => setActiveCategory('featured'));
+
+    // Управление шрифтом
+    document.getElementById('fontMinusBtn').addEventListener('click', () => {
+      state.fontSize = Math.max(14, state.fontSize - 1);
+      localStorage.setItem('chronicles_wiki_fontsize', state.fontSize);
+      readerContent.style.fontSize = `${state.fontSize}px`;
+    });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => {
+      state.fontSize = Math.min(24, state.fontSize + 1);
+      localStorage.setItem('chronicles_wiki_fontsize', state.fontSize);
+      readerContent.style.fontSize = `${state.fontSize}px`;
+    });
+
+    // Прогресс-бар чтения
+    readerScroll.addEventListener('scroll', () => {
+      const { scrollTop, scrollHeight, clientHeight } = readerScroll;
+      const max = scrollHeight - clientHeight;
+      const pct = max > 0 ? Math.min(100, (scrollTop / max) * 100) : 100;
+      readProgressBar.style.width = `${pct}%`;
+    });
+
+    // Закрытие по Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !readerModal.classList.contains('hidden')) {
+        closeReader();
+      }
+    });
+
+    // Старт
+    updateFavBadge();
+    loadFeed({ reset: true });
+  </script>
+</body>
+</html>
