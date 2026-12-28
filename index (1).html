@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хроники Загадок — Только факты</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #eef0f4;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --fav: #ef4444;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f19;
+      --surface: #131926;
+      --surface-2: #1c2436;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #263044;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --fav: #f87171;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #fff;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .fav-btn {
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--muted);
+    }
+
+    .fav-btn.active {
+      color: var(--fav);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .status {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 12px;
+      font-size: 0.95rem;
+    }
+
+    /* Modal Reader */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+
+    .modal-tools {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 16px;
+    }
+
+    .summary-box {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .facts-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .facts-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .facts-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .facts-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .full-text {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.94em;
+      white-space: pre-line;
+    }
+
+    .full-text.open {
+      display: block;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .wiki-link {
+      font-size: 0.86rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .wiki-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Хроники Загадок</h1>
+        <span>Краткая выжимка и только интересные факты</span>
+      </div>
+      <div class="header-actions">
+        <button id="randomBtn" class="btn-primary">🎲 Случайный факт</button>
+        <button id="themeBtn" title="Сменить тему">🌓</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Поиск любой статьи, тайны или биографии..." />
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="featured">🔥 Подборка</button>
+        <button class="chip" data-cat="mystery">🕵️ Загадки и тайны</button>
+        <button class="chip" data-cat="bio">👤 Биографии</button>
+        <button class="chip" data-cat="history">🏛 История</button>
+        <button class="chip" data-cat="science">🚀 Наука и космос</button>
+        <button class="chip" data-cat="art">🎨 Искусство</button>
+        <button class="chip" data-cat="fav">❤️ Избранное</button>
+      </div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <div id="status" class="status" style="display:none;"></div>
+    <div class="load-more-wrap">
+      <button id="loadMoreBtn" style="display:none;">Показать ещё</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Загрузка...</h2>
+        <div class="modal-tools">
+          <button id="fontMinus" title="Меньше">A-</button>
+          <button id="fontPlus" title="Больше">A+</button>
+          <button id="closeModal" title="Закрыть">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button id="toggleFullBtn">Показать полный текст</button>
+        <a id="wikiLink" class="wiki-link" href="#" target="_blank" rel="noopener">Открыть в Википедии →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORY_QUERIES = {
+      featured: "неразгаданная загадка тайна феномен",
+      mystery: "исчезновение тайна бермудский аномалия клад",
+      bio: "биография изобретатель учёный художник",
+      history: "древний мир империя экспедиция археология",
+      science: "чёрная дыра экзопланета открытие физика",
+      art: "шедевр картина архитектура кино"
+    };
+
+    const CATEGORY_LABELS = {
+      featured: "Подборка",
+      mystery: "Загадки",
+      bio: "Биография",
+      history: "История",
+      science: "Наука",
+      art: "Искусство",
+      fav: "Избранное",
+      search: "Поиск"
+    };
+
+    let currentCat = "featured";
+    let currentQuery = CATEGORY_QUERIES.featured;
+    let offset = 0;
+    let fontSize = 16;
+    let favs = JSON.parse(localStorage.getItem("chronicles_favs") || "[]");
+
+    const grid = document.getElementById("grid");
+    const statusEl = document.getElementById("status");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const searchInput = document.getElementById("searchInput");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const wikiLink = document.getElementById("wikiLink");
+    const toggleFullBtn = document.getElementById("toggleFullBtn");
+
+    // Theme
+    const savedTheme = localStorage.getItem("chronicles_theme") || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    document.getElementById("themeBtn").onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("chronicles_theme", next);
+    };
+
+    function saveFavs() {
+      localStorage.setItem("chronicles_favs", JSON.stringify(favs));
+    }
+
+    function isFav(title) {
+      return favs.some(item => item.title === title);
+    }
+
+    function toggleFav(item, btn) {
+      if (isFav(item.title)) {
+        favs = favs.filter(x => x.title !== item.title);
+        btn.classList.remove("active");
+        btn.textContent = "♡";
+      } else {
+        favs.unshift(item);
+        btn.classList.add("active");
+        btn.textContent = "♥";
+      }
+      saveFavs();
+      if (currentCat === "fav") renderFavs();
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return (tmp.textContent || tmp.innerText || "").trim();
+    }
+
+    function renderCards(items, append = false, label = "Факт") {
+      if (!append) grid.innerHTML = "";
+      items.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const liked = isFav(item.title);
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="badge">${item.catLabel || label}</span>
+            <button class="fav-btn ${liked ? "active" : ""}" title="В избранное">${liked ? "♥" : "♡"}</button>
+          </div>
+          <h3>${item.title}</h3>
+          <p>${item.snippet || "Нажмите, чтобы прочитать краткую выжимку и факты."}</p>
+        `;
+        const favBtn = card.querySelector(".fav-btn");
+        favBtn.onclick = (e) => {
+          e.stopPropagation();
+          toggleFav({ title: item.title, snippet: item.snippet, catLabel: item.catLabel || label }, favBtn);
+        };
+        card.onclick = () => openArticle(item.title);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFavs() {
+      loadMoreBtn.style.display = "none";
+      if (!favs.length) {
+        grid.innerHTML = "";
+        statusEl.style.display = "block";
+        statusEl.textContent = "В избранном пока пусто. Нажмите ♡ на любой карточке.";
+        return;
+      }
+      statusEl.style.display = "none";
+      renderCards(favs, false, "Избранное");
+    }
+
+    async function fetchList(append = false) {
+      if (currentCat === "fav") return renderFavs();
+      statusEl.style.display = "block";
+      statusEl.textContent = "Загружаем факты...";
+      loadMoreBtn.style.display = "none";
+      if (!append) {
+        grid.innerHTML = "";
+        offset = 0;
+      }
+
+      const url = `https://ru.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(currentQuery)}&srlimit=12&sroffset=${offset}&format=json&origin=*`;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        const results = (data.query?.search || []).map(x => ({
+          title: x.title,
+          snippet: stripHtml(x.snippet) + "…",
+          catLabel: searchInput.value.trim() ? CATEGORY_LABELS.search : CATEGORY_LABELS[currentCat]
+        }));
+
+        statusEl.style.display = results.length ? "none" : "block";
+        if (!results.length && !append) {
+          statusEl.textContent = "Ничего не найдено. Попробуйте другой запрос.";
+        }
+        renderCards(results, append);
+        offset += results.length;
+        loadMoreBtn.style.display = results.length === 12 ? "inline-block" : "none";
+      } catch (e) {
+        statusEl.textContent = "Не удалось загрузить статьи. Проверьте подключение к интернету.";
+      }
+    }
+
+    function splitIntoSentences(text) {
+      return text
+        .replace(/\s+/g, " ")
+        .split(/(?<=[.!?])\s+/)
+        .map(s => s.trim())
+        .filter(s => s.length > 35 && !s.startsWith("=="));
+    }
+
+    async function openArticle(title) {
+      modalBackdrop.classList.add("open");
+      modalTitle.textContent = title;
+      modalBody.innerHTML = `<div class="status">Выжимаем главные факты…</div>`;
+      toggleFullBtn.style.display = "none";
+      wikiLink.href = `https://ru.wikipedia.org/wiki/${encodeURIComponent(title)}`;
+
+      const url = `https://ru.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exlimit=1&titles=${encodeURIComponent(title)}&format=json&origin=*`;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        const pages = data.query?.pages || {};
+        const page = Object.values(pages)[0];
+        const rawText = (page?.extract || "").trim();
+
+        if (!rawText) {
+          modalBody.innerHTML = `<div class="status">Не удалось получить текст этой статьи.</div>`;
+          return;
+        }
+
+        const cleanText = rawText.replace(/==+[^=]+==+/g, "").trim();
+        const sentences = splitIntoSentences(cleanText);
+        const summary = sentences.slice(0, 2).join(" ") || cleanText.slice(0, 280);
+        const facts = sentences.slice(2, 8);
+
+        let html = `<div class="summary-box">${summary}</div>`;
+        if (facts.length) {
+          html += `<div class="facts-title">Главные факты</div><ul class="facts-list">`;
+          facts.forEach(f => { html += `<li>${f}</li>`; });
+          html += `</ul>`;
+        }
+        html += `<div class="full-text" id="fullText">${rawText}</div>`;
+
+        modalBody.innerHTML = html;
+        toggleFullBtn.style.display = "inline-block";
+        toggleFullBtn.textContent = "Показать полный текст";
+        toggleFullBtn.onclick = () => {
+          const el = document.getElementById("fullText");
+          const isOpen = el.classList.toggle("open");
+          toggleFullBtn.textContent = isOpen ? "Скрыть полный текст" : "Показать полный текст";
+        };
+      } catch (e) {
+        modalBody.innerHTML = `<div class="status">Ошибка загрузки статьи.</div>`;
+      }
+    }
+
+    // Random article
+    document.getElementById("randomBtn").onclick = async () => {
+      modalBackdrop.classList.add("open");
+      modalTitle.textContent = "Ищем случайную статью…";
+      modalBody.innerHTML = `<div class="status">Секунду…</div>`;
+      try {
+        const res = await fetch("https://ru.wikipedia.org/w/api.php?action=query&list=random&rnnamespace=0&rnlimit=1&format=json&origin=*");
+        const data = await res.json();
+        const title = data.query?.random?.[0]?.title;
+        if (title) openArticle(title);
+      } catch (e) {
+        modalBody.innerHTML = `<div class="status">Не удалось загрузить случайную статью.</div>`;
+      }
+    };
+
+    // Chips
+    document.getElementById("chips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      currentCat = btn.dataset.cat;
+      searchInput.value = "";
+      if (currentCat === "fav") {
+        renderFavs();
+      } else {
+        currentQuery = CATEGORY_QUERIES[currentCat];
+        fetchList(false);
+      }
+    });
+
+    // Search debounce
+    let timer;
+    searchInput.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const val = searchInput.value.trim();
+        if (val) {
+          currentQuery = val;
+          fetchList(false);
+        } else if (currentCat !== "fav") {
+          currentQuery = CATEGORY_QUERIES[currentCat];
+          fetchList(false);
+        }
+      }, 450);
+    });
+
+    loadMoreBtn.onclick = () => fetchList(true);
+
+    // Modal controls
+    document.getElementById("closeModal").onclick = () => modalBackdrop.classList.remove("open");
+    modalBackdrop.onclick = (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    };
+    document.getElementById("fontMinus").onclick = () => {
+      fontSize = Math.max(13, fontSize - 1);
+      modalBody.style.fontSize = fontSize + "px";
+    };
+    document.getElementById("fontPlus").onclick = () => {
+      fontSize = Math.min(22, fontSize + 1);
+      modalBody.style.fontSize = fontSize + "px";
+    };
+
+    // Start
+    fetchList(false);
+  </script>
+</body>
+</html>
